@@ -3,7 +3,7 @@ services:
     container_name: mariadb
     image: mariadb
     env_file: .env
-    build: ./requirementes/mariadb
+    build: ./requirements/mariadb
     restart: always
     secrets:
       - db_root_password
@@ -16,7 +16,7 @@ services:
   wordpress:
     container_name: wordpress
     image: wordpress
-    build: ./requirementes/wordpress
+    build: ./requirements/wordpress
     restart: always
     env_file: .env
     secrets:
@@ -31,7 +31,7 @@ services:
   nginx:
     container_name: nginx
     image: nginx
-    build: ./requirementes/nginx
+    build: ./requirements/nginx
     restart: always
     ports:
       - "443:443"

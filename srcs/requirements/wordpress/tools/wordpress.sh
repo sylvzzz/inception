@@ -2,6 +2,8 @@
 set -e
 
 DB_PASSWORD=$(cat /run/secrets/db_password)
+DB_NAME=${DB_NAME}
+DB_USER=${DB_USER}
 
 if [ ! -f /var/www/html/wp-config.php ]; then
     curl -o /tmp/wordpress.tar.gz https://wordpress.org/latest.tar.gz
