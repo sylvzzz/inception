@@ -15,8 +15,9 @@ down:
 	@echo "\033[32mApplication succesfully shutdown...\033[0m"
 
 clean:
-	rm -rf $(NGINX_DATA)
-	rm -rf $(WORDPRESS_DATA)
-	rm -rf $(MARIADB_DATA)
+	sudo rm -rf $(NGINX_DATA) $(WORDPRESS_DATA) $(MARIADB_DATA)
 
-.PHONY: all down
+restart:
+	cd srcs; docker compose down; docker compose up -d
+
+.PHONY: all down clean restart
