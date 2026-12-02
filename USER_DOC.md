@@ -38,7 +38,14 @@ Map the domain to your machine by adding this line to `/etc/hosts` (on Windows: 
 
 The certificate is self-signed, so the browser shows a security warning. This is expected; accept it to continue.
 
-**First visit:** on a fresh installation WordPress shows its setup screen. Fill in the site title and create the administrator account there (choose a username that does not contain "admin"). After that, log in at `/wp-admin`.
+WordPress is installed automatically on first start, so there is no setup screen. Two accounts are created:
+
+| Account | Login | Role |
+|---|---|---|
+| Administrator | `WP_ADMIN_USER` from `srcs/.env` | Full access to `/wp-admin` |
+| Regular user | `WP_USER` from `srcs/.env` | Author (can write posts, no site settings) |
+
+Log in at `/wp-admin` with the administrator login and the password stored in `secrets/wp_admin_password`.
 
 ## 4. Locate and manage credentials
 
@@ -47,14 +54,16 @@ Credentials are kept out of the Docker images and out of Git.
 | What | Where |
 |---|---|
 | Database name, database user, database admin user (not secret) | `srcs/.env` (`DB_NAME`, `DB_USER`, `DB_ADMIN`) |
+| WordPress site title, domain, logins and emails (not secret) | `srcs/.env` (`WP_TITLE`, `DOMAIN_NAME`, `WP_ADMIN_USER`, `WP_ADMIN_EMAIL`, `WP_USER`, `WP_USER_EMAIL`) |
 | Database root password | `secrets/db_root_password` |
 | Database admin password | `secrets/db_admin_password` |
 | Database user password (also used by WordPress) | `secrets/db_password` |
-| WordPress administrator login | Created on first visit (see section 3) and stored in the WordPress database |
+| WordPress administrator password | `secrets/wp_admin_password` |
+| WordPress regular user password | `secrets/wp_user_password` |
 
 Each secrets file contains only the password, on a single line.
 
-**Changing a database password:** the database is initialised only once, so editing a secret file is not enough. Run `make down`, `make clean`, edit the secret file, then `make`. This wipes the site, so back up anything you need first. If you change `db_password`, WordPress must use the new value too, which a clean reinstall does automatically.
+**Changing a password or an `.env` value:** the database and WordPress are initialised only once, so editing a secret file or `.env` is not enough. Run `make down`, `make clean`, edit the file, then `make`. This wipes the site, so back up anything you need first. Alternatively, WordPress passwords can be changed from the administration panel (Users → Profile) without wiping anything.
 
 Never commit `secrets/` or `srcs/.env`.
 

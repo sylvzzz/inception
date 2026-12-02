@@ -38,15 +38,36 @@ How to set up, build, run and maintain the Inception project.
    ```
 2. **`srcs/.env`:**
    ```
+   DOMAIN_NAME=dbotelho.42.fr
    DB_NAME=inception
    DB_USER=<database user for WordPress>
    DB_ADMIN=<database administrator user>
+   WP_TITLE=Inception
+   WP_ADMIN_USER=<WordPress administrator login>
+   WP_ADMIN_EMAIL=<administrator email>
+   WP_USER=<WordPress regular user login>
+   WP_USER_EMAIL=<regular user email>
    ```
-3. **Secrets.** Create `secrets/` at the repository root with three files, each holding only the password:
+
+   | Variable | Used by | Purpose |
+   |---|---|---|
+   | `DOMAIN_NAME` | WordPress | Site URL (`https://<DOMAIN_NAME>`) |
+   | `DB_NAME` | MariaDB, WordPress | Database name |
+   | `DB_USER` | MariaDB, WordPress | Database user used by WordPress |
+   | `DB_ADMIN` | MariaDB | Database administrator user |
+   | `WP_TITLE` | WordPress | Site title |
+   | `WP_ADMIN_USER` | WordPress | Administrator login (must not contain `admin`) |
+   | `WP_ADMIN_EMAIL` | WordPress | Administrator email |
+   | `WP_USER` | WordPress | Regular user login (role: author) |
+   | `WP_USER_EMAIL` | WordPress | Regular user email |
+
+3. **Secrets.** Create `secrets/` at the repository root with five files, each holding only the password:
    ```
    secrets/db_root_password
    secrets/db_admin_password
    secrets/db_password
+   secrets/wp_admin_password
+   secrets/wp_user_password
    ```
    They are mounted into containers at `/run/secrets/<name>` and read by the entrypoint scripts.
 4. **Different user or home directory.** The data path `/home/dbotelho/data` is hard-coded in two places: the top of the `Makefile` (`HOME`) and the `device:` lines of the `volumes:` section in `srcs/docker-compose.yml`. Change both together.
