@@ -23,6 +23,8 @@ services:
     env_file: .env
     secrets:
       - db_password
+      - wp_admin_password
+      - wp_user_password
     volumes:
       - wordpress_data:/var/www/html
     networks:
@@ -53,6 +55,10 @@ secrets:
     file: ../secrets/db_admin_password
   db_password:
     file: ../secrets/db_password
+  wp_admin_password:
+    file: ../secrets/wp_admin_password
+  wp_user_password:
+    file: ../secrets/wp_user_password
   
 
 networks:

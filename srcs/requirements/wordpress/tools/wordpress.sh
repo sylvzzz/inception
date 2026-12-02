@@ -2,25 +2,36 @@
 set -e
 
 DB_PASSWORD=$(cat /run/secrets/db_password)
-DB_NAME=${DB_NAME}
-DB_USER=${DB_USER}
+WP_ADMIN_PASSWORD=$(cat /run/secrets/wp_admin_password)
+WP_USER_PASSWORD=$(cat /run/secrets/wp_user_password)
+WP_PATH=/var/www/html
 
-if [ ! -f /var/www/html/wp-config.php ]; then
-    curl -o /tmp/wordpress.tar.gz https://wordpress.org/latest.tar.gz
-    tar -xzf /tmp/wordpress.tar.gz -C /var/www/html --strip-components=1
-    cat > /var/www/html/wp-config.php <<EOF
-<?php
-define('DB_NAME', '$DB_NAME');
-define('DB_USER', '$DB_USER');
-define('DB_PASSWORD', '$DB_PASSWORD');
-define('DB_HOST', 'mariadb:3306');
-\$table_prefix = 'wp_';
-require_once ABSPATH . 'wp-settings.php';
-EOF
+for i in $(seq 1 30); do
+    if (echo > /dev/tcp/mariadb/3306) 2>/dev/null; then
+        break
+    fi
+    sleep 2
+done
 
+if [ ! -f $WP_PATH/wp-config.php ]; then
+    wp core download --allow-root --path=$WP_PATH
+    wp config create --allow-root --path=$WP_PATH \
+        --dbname="$DB_NAME" --dbuser="$DB_USER" \
+        --dbpass="$DB_PASSWORD" --dbhost="mariadb:3306"
 fi
 
-chown -R www-data:www-data /var/www/html
+if ! wp core is-installed --allow-root --path=$WP_PATH; then
+    wp core install --allow-root --path=$WP_PATH \
+        --url="https://${DOMAIN_NAME}" --title="${WP_TITLE}" \
+        --admin_user="${WP_ADMIN_USER}" \
+        --admin_password="$WP_ADMIN_PASSWORD" \
+        --admin_email="${WP_ADMIN_EMAIL}" --skip-email
 
-# foreground; without FPM daemonizes and container dies
+    wp user create --allow-root --path=$WP_PATH \
+        "${WP_USER}" "${WP_USER_EMAIL}" \
+        --role=author --user_pass="$WP_USER_PASSWORD"
+fi
+
+chown -R www-data:www-data $WP_PATH
+
 exec php-fpm8.2 -F

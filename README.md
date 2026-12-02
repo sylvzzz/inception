@@ -49,7 +49,7 @@ make restart    # restart the stack
 make clean      # delete website and database data (run `make down` first)
 ```
 
-Then open https://dbotelho.42.fr (accept the self-signed certificate warning). On a fresh install, WordPress shows its setup screen, where the administrator account is created. The admin panel is at `/wp-admin`.
+Then open https://dbotelho.42.fr (accept the self-signed certificate warning). On a fresh install, WordPress shows its setup screen, where the administrator account is created, but for the purposes of the evaluation the website is already ready and wordpress already installed. The admin panel is at `/wp-admin`.
 
 To rebuild images after changing a Dockerfile or script:
 
@@ -193,14 +193,13 @@ int main(void)
 - Docker documentation: https://docs.docker.com/
 - Dockerfile best practices: https://docs.docker.com/build/building/best-practices/
 - Docker Compose file reference: https://docs.docker.com/compose/
-- Docker Compose secrets: https://docs.docker.com/compose/how-tos/use-secrets/
+- Docker secrets: https://docs.docker.com/compose/how-tos/use-secrets/
 - Docker networking overview: https://docs.docker.com/engine/network/
 - Docker volumes and bind mounts: https://docs.docker.com/engine/storage/
 - NGINX documentation: https://nginx.org/en/docs/
 - MariaDB Knowledge Base: https://mariadb.com/kb/en/documentation/
 - WordPress documentation: https://wordpress.org/documentation/
-- PHP-FPM manual: https://www.php.net/manual/en/install.fpm.php
-- OpenSSL `req` manual: https://docs.openssl.org/master/man1/openssl-req/
+- OpenSSL manual: https://docs.openssl.org/master/man1/openssl-req/
 
 ### Use of AI
 
